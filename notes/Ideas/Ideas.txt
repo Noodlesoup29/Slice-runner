@@ -1,2 +1,3 @@
 
 -Make a thomp version of the flying enemy
+-Make dash bar have 2 dashes

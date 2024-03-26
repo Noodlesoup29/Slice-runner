@@ -22,3 +22,4 @@ function disperseDirectional(speed_, speedMult_, direction_, alphaMult_, disTime
 	timer = disTimer_;
 	
 }
+

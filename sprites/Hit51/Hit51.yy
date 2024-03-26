@@ -25,8 +25,8 @@
   "nineSlice": null,
   "origin": 0,
   "parent": {
-    "name": "Meele range enemy",
-    "path": "folders/Sprites/Enemies/Meele range enemy.yy",
+    "name": "Unused sprites",
+    "path": "folders/Unused sprites.yy",
   },
   "preMultiplyAlpha": false,
   "sequence": {

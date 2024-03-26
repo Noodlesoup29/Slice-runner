@@ -43,6 +43,7 @@ ds_list_add(kindOfPlatform, "saw");
 ds_list_add(kindOfPlatform, "normal");
 ds_list_add(kindOfPlatform, "spikes");
 ds_list_add(kindOfPlatform, "ranged");
+ds_list_add(kindOfPlatform, "frog");
 
 if combination {
 	atkAmt = 2;	
@@ -57,71 +58,88 @@ var chosenAttack = ds_list_find_value(kindOfPlatform, irandom_range(0,ds_list_si
 switch chosenAttack {
 	
 	case "saw":
-		var length_ = sprite_get_width(sprite_index) * image_xscale;
+		if global.spawnTraps {
+			var length_ = sprite_get_width(sprite_index) * image_xscale;
 
-		if image_xscale <= 5 {
-			var subDiv_ = irandom_range(1,2);
-		} else {
-			var subDiv_ = irandom_range(2,3);	
+			if image_xscale <= 5 {
+				var subDiv_ = irandom_range(1,2);
+			} else {
+				var subDiv_ = irandom_range(2,3);	
+			}
+
+			var cellWidth = length_/subDiv_;
+			var cellPadding = cellWidth * 0.2;
+
+			for (var i = 0; i < subDiv_; i++) {
+				var start_ = i * cellWidth;
+
+				instance_create_layer(bbox_left + irandom_range(start_ + cellPadding, (start_ + cellWidth) - cellPadding), y - 10, "Objects_below", Saw_obj);
+			}
 		}
+	break;
+	
+	case "spikes":
+		if global.spawnTraps {
+			var length_ = sprite_get_width(sprite_index) * image_xscale;
 
-		var cellWidth = length_/subDiv_;
-		var cellPadding = cellWidth * 0.2;
+			if image_xscale <= 5 {
+				var subDiv_ = irandom_range(1,2);
+			} else {
+				var subDiv_ = irandom_range(2,3);	
+			}
 
-		for (var i = 0; i < subDiv_; i++) {
-			var start_ = i * cellWidth;
+			var cellWidth = length_/subDiv_;
+			var cellPadding = cellWidth * 0.2;
 
-			instance_create_layer(bbox_left + irandom_range(start_ + cellPadding, (start_ + cellWidth) - cellPadding), y - 10, "Objects_below", Saw_obj);
+			for (var i = 0; i < subDiv_; i++) {
+				var start_ = i * cellWidth;
+
+				var mySpike = instance_create_layer(bbox_left + irandom_range(start_ + cellPadding, (start_ + cellWidth) - cellPadding), bbox_bottom, "Objects_below", Platform_spikes_obj);
+				mySpike.image_yscale = -1;
+			}
 		}
 	break;
 	
 	case "normal":
-		var onFloor = choose(false,true);
+		if global.spawnEnemies {
+			var onFloor = choose(false,true);
 		
-		if onFloor == false {
-			var myInst = instance_create_layer(bbox_right - 10, bbox_top,"Objects_below" ,Normal_enemy_obj);
-		} else {
-			var myInst = instance_create_layer(bbox_right - 10, Floor_obj.bbox_top,"Objects_below", Normal_enemy_obj);
+			if onFloor == false {
+				var myInst = instance_create_layer(bbox_right - 10, bbox_top,"Objects_below" ,Normal_enemy_obj);
+			} else {
+				var myInst = instance_create_layer(bbox_right - 10, Floor_obj.bbox_top,"Objects_below", Normal_enemy_obj);
+			}
+		
+			ds_list_delete(kindOfPlatform,ds_list_find_index(kindOfPlatform,chosenAttack));
+		
+			myInst.follow = id;
+			myInst.onFloor = onFloor;	
 		}
-		
-		ds_list_delete(kindOfPlatform,ds_list_find_index(kindOfPlatform,chosenAttack));
-		
-		myInst.follow = id;
-		myInst.onFloor = onFloor;	
 	break;
 	
 	case "ranged":
-		var onFloor = choose(false,true);
+		if global.spawnEnemies {
+			var onFloor = choose(false,true);
 		
-		if onFloor == false {
-			var myInst = instance_create_layer(irandom_range(bbox_left + 10,bbox_right - 10), bbox_top,"Objects_below" ,Ranged_enemy_obj);
-		} else {
-			var myInst = instance_create_layer(irandom_range(bbox_left + 10,bbox_right - 10), Floor_obj.bbox_top,"Objects_below", Ranged_enemy_obj);
+			if onFloor == false {
+				var myInst = instance_create_layer(irandom_range(bbox_left + 10,bbox_right - 10), bbox_top,"Objects_below" ,Ranged_enemy_obj);
+			} else {
+				var myInst = instance_create_layer(irandom_range(bbox_left + 10,bbox_right - 10), Floor_obj.bbox_top,"Objects_below", Ranged_enemy_obj);
+			}
+		
+			ds_list_delete(kindOfPlatform,ds_list_find_index(kindOfPlatform,chosenAttack));
+		
+			myInst.follow = id;
+			myInst.onFloor = onFloor;	
 		}
-		
-		ds_list_delete(kindOfPlatform,ds_list_find_index(kindOfPlatform,chosenAttack));
-		
-		myInst.follow = id;
-		myInst.onFloor = onFloor;	
 	break;
 	
-	case "spikes":
-		var length_ = sprite_get_width(sprite_index) * image_xscale;
-
-		if image_xscale <= 5 {
-			var subDiv_ = irandom_range(1,2);
-		} else {
-			var subDiv_ = irandom_range(2,3);	
-		}
-
-		var cellWidth = length_/subDiv_;
-		var cellPadding = cellWidth * 0.2;
-
-		for (var i = 0; i < subDiv_; i++) {
-			var start_ = i * cellWidth;
-
-			var mySpike = instance_create_layer(bbox_left + irandom_range(start_ + cellPadding, (start_ + cellWidth) - cellPadding), bbox_bottom, "Objects_below", Platform_spikes_obj);
-			mySpike.image_yscale = -1;
+	case "frog":
+		if global.spawnEnemies {
+			var myInst = instance_create_layer(irandom_range(bbox_left + 10,bbox_right - 10), bbox_top,"Objects_below" ,Meele_range_enemy_obj);
+			ds_list_delete(kindOfPlatform,ds_list_find_index(kindOfPlatform,chosenAttack));
+		
+			myInst.follow = id;
 		}
 	break;
 	

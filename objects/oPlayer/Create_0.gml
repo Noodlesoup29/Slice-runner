@@ -1,6 +1,8 @@
 /// @description Insert description here
 // You can write your code in this editor
 
+GODMODE = false;
+
 hSpeed = 0;
 vSpeed = 0;
 maxSpeed = 2;
@@ -18,19 +20,5 @@ aerial = false;
 valueReset = true;
 
 currentState = playerState.walking;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 

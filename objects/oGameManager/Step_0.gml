@@ -40,25 +40,74 @@ switch currentGameState {
 		
 		if myScoreTimer < 0 {
 		myScore++;
+		scoreWatcher++;
 		myScoreTimer = 5;
+		}
+		
+		if global.eventActive {
+			scoreWatcher = 0;	
+		}
+		
+		if scoreWatcher + 1 == 100 {
+		
+		var randomNum = irandom_range(0,global.eventRange);
+		
+		if randomNum == global.eventRange {
+			oEventManager.beginEvent();
+			global.eventRange = 5;
+		} else {
+			global.eventRange--;
+		}
+		
+		scoreWatcher = 0;	
 		}
 		
 		if platform_spawn_Timer > 0 {
 		platform_spawn_Timer--;	
 		} else {
 		
-		var myPlat = instance_create_layer(room_width + 20, y,"Objects_below", Platform_obj);
+			var myPlat = instance_create_layer(room_width + 20, y,"Objects_below", Platform_obj);
 		
 		platform_spawn_Timer = 120;
 		}
 		
-		if spawnSpikeTimer > 0 {
-		spawnSpikeTimer--;	
-		} else {
+		if global.spawnTraps {
+			if spawnSpikeTimer > 0 {
+			spawnSpikeTimer--;	
+			} else {
 		
-		var mySpike = instance_create_layer(600,Floor_obj.bbox_top,"Objects_below", Spikes_obj);
+				var mySpike = instance_create_layer(600,Floor_obj.bbox_top,"Objects_below", Spikes_obj);
 		
-		spawnSpikeTimer = irandom_range(60,180);
+			spawnSpikeTimer = irandom_range(60,180);
+			}
+		}
+		
+		if global.spawnEnemies {
+			if flyEnemyTimer > 0 {
+			flyEnemyTimer--;	
+			} else {
+			
+				var loc1 = 72;
+				var loc2 = 158;
+				var loc3 = 231;
+			
+				var chosenLoc = choose(loc1, loc2, loc3);
+			
+				instance_create_layer(room_width - (sprite_get_width(Fly_warning_spr) / 2),chosenLoc,"Objects_top", Fly_warning_obj);
+			
+			flyEnemyTimer = irandom_range(480,640);
+			}
+		}
+		
+		if global.spawnEnemies {
+			if spawnDropTimer > 0 {
+			spawnDropTimer--;	
+			} else {
+			
+				instance_create_layer(room_width / 2,-64,"Objects_below", Dropping_enemy_obj);
+			
+				spawnDropTimer = irandom_range(480,640);
+			}
 		}
 	
 	break;
@@ -78,8 +127,10 @@ switch currentGameState {
 		}
 		
 		with (Enemy_parent) {
+			if (object_index != Meele_range_enemy_obj) and (object_index != Dropping_enemy_obj){
 			currentState = enemyState.walking;	
 			image_xscale = 1;
+			}
 		}
 	
 	break;

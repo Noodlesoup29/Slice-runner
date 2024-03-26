@@ -20,17 +20,22 @@ if directionOneTime {
 }
 
 if timer > 0 {
+	
+	if timer < 100 {
+		if abs(angle_difference(chose_dir,direction)) < 45 {
+			direction += angle_difference(chose_dir,direction) * 0.1;
+		} else {
+			timer = 0;
+		}	
+	} else {
+			direction += angle_difference(chose_dir,direction) * 0.1;
+	}
+	
 	if instance_exists(oPlayer) and oPlayer.currentState != playerState.death{
 		chose_dir = point_direction(x,y,oPlayer.x,oPlayer.y);
 	}
 	timer--;
 }
-
-	if abs(angle_difference(chose_dir,direction)) < 150 {
-		direction += angle_difference(chose_dir,direction) * 0.1;
-	} else {
-		timer--;
-	}
 
 image_angle = direction;
 

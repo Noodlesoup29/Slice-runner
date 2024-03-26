@@ -3,8 +3,8 @@
 
 draw_self();
 
-//draw_text(x,y,global.platformSwitch);
-//draw_text(x + 20,y,aerial);
+//draw_text(x,y,global.eventRange);
+//draw_text(x + 20,y,global.eventActive);
 
 
 

@@ -3,8 +3,9 @@
 
 x -= global.globalSpeed;
 
-if bbox_right < -20 {
+if bbox_right < -20 or (!instance_exists(follow) and follow != noone){
 	instance_destroy();	
+	exit;
 }
 
 switch currentState {

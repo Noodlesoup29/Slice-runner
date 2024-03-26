@@ -4,7 +4,7 @@
 speed = 0;
 direction = 0;
 speedMax = random_range(2,3);
-
+chose_dir = 0;
 timer = 120;
 
 alarm[0] = 180;

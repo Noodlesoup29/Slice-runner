@@ -204,7 +204,11 @@ if oGameManager.currentGameState == gameState.Play {
 	
 	case playerState.death:
 	
+	if GODMODE == false {
 	oGameManager.currentGameState = gameState.Lose;
+	} else {
+		currentState = playerState.walking;	
+	}
 	
 	break;
 	

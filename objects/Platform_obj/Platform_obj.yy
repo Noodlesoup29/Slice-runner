@@ -10,8 +10,8 @@
   "managed": true,
   "overriddenProperties": [],
   "parent": {
-    "name": "Terrain platforms",
-    "path": "folders/Objects/Terrain platforms.yy",
+    "name": "Managers",
+    "path": "folders/Objects/Managers.yy",
   },
   "parentObjectId": null,
   "persistent": false,
