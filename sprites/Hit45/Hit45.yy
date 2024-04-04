@@ -29,8 +29,8 @@
   "nineSlice": null,
   "origin": 9,
   "parent": {
-    "name": "Range enemy",
-    "path": "folders/Sprites/Enemies/Range enemy.yy",
+    "name": "Unused sprites",
+    "path": "folders/Unused sprites.yy",
   },
   "preMultiplyAlpha": false,
   "sequence": {

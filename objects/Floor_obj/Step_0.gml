@@ -5,7 +5,7 @@ var moveSpeed = global.globalSpeed * global.speedMultiplier;
 
 x -= moveSpeed;
 
-if x - moveSpeed <= -512 {
+if x <= -512 {
 x = ogX;	
 }
 

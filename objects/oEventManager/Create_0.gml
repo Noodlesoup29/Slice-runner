@@ -7,6 +7,8 @@ currentState = eventState.initiate;
 
 function addAllEvents() {
 	ds_list_add(allEvents,"spikes");
+	ds_list_add(allEvents,"fly-enemy-swarm");
+	ds_list_add(allEvents,"fly-enemy-drop");
 }
 
 function resetEventState() {
@@ -14,6 +16,8 @@ function resetEventState() {
 	global.eventRange = global.eventRangeMax;
 	global.spawnEnemies = true;
 	global.spawnTraps = true;
+	global.spawnFlyChase = true;
+	global.spawnFlyTop = true;
 }
 
 function beginEvent() {
@@ -40,6 +44,33 @@ function beginEvent() {
 			dirtShakeTimer = 5;
 			spikesEventLength = round(irandom_range(360, 720));
 		
+		break;
+		
+		case "fly-enemy-swarm":
+			
+			global.spawnEnemies = true;
+			global.spawnTraps = true;
+			global.spawnFlyChase = false;
+			
+			beginFly = false;
+			flyTimer = irandom_range(360,720);
+			flyEnemySpawnTimer = 0;
+			flyRandomLocation = choose(72, 231)
+			
+		break;
+		
+		case "fly-enemy-drop":
+			
+			global.spawnEnemies = false;
+			global.spawnTraps = true;
+			global.spawnFlyChase = false;
+			global.spawnFlyTop = false;
+			
+			beginDrop = false;
+			initiateTimer = 0;
+			dropSpawnTimer = 0;
+			dropEventTimer = irandom_range(480,790);
+			
 		break;
 		
 	}

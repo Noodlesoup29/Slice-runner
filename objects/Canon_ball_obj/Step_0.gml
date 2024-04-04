@@ -5,11 +5,12 @@ x -= (global.globalSpeed);
 
 speed = lerp(speed,speedMax,0.05);
 
-if bbox_right < -20 {
+if bbox_right < -20{
 	instance_destroy();	
+	exit;
 }
 
-if directionOneTime {
+if directionOneTime and (follow != noone and instance_exists(follow)){
 	if follow.image_xscale == 1 {
 		direction = 180;
 	}
@@ -45,4 +46,20 @@ if delete_ {
 	if image_alpha <= 0 {
 		instance_destroy();	
 	}	
+} else {
+	
+	if particleTimer > 0 {
+		particleTimer--;	
+	} else {
+		
+		for (var i = 0; i < 3; i++) {
+		var myEft = instance_create_depth(x,y,depth,General_particle_eft);
+		myEft.disperseDirectional(random_range(2,4),0.8,direction + 180 + random_range(-20,20), .8,10);
+		myEft.image_xscale = 0.5;
+		myEft.image_yscale = 0.5;
+		}
+		
+		particleTimer = 3;
+	}
+	
 }

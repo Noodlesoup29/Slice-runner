@@ -11,8 +11,8 @@
   "managed": true,
   "overriddenProperties": [],
   "parent": {
-    "name": "Managers",
-    "path": "folders/Objects/Managers.yy",
+    "name": "1Managers",
+    "path": "folders/Objects/1Managers.yy",
   },
   "parentObjectId": null,
   "persistent": true,

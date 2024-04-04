@@ -12,7 +12,7 @@
   "overriddenProperties": [],
   "parent": {
     "name": "Enemies",
-    "path": "folders/Objects/Threats/Enemies.yy",
+    "path": "folders/Objects/3Threats/Enemies.yy",
   },
   "parentObjectId": {
     "name": "Enemy_parent",

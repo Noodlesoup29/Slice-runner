@@ -15,6 +15,10 @@ if setValues {
 switch currentState {
 	
 	case enemyState.walking:
+	
+		if hSpeed == 0 and sprite_index != Frog_attack_spr{
+			sprite_index =  Frog_idle_spr;
+		}
 		
 		if idleTimer > 0 {
 			
@@ -34,13 +38,29 @@ switch currentState {
 			} else {
 				sprite_index = Frog_idle_spr;
 			}
+			
+			if x > follow.bbox_right - 25 {
+				x = follow.bbox_right - 25;
+			}
+			
+			if x < follow.bbox_left + 25 {
+				x = follow.bbox_left + 25;
+			}
 
 			xDist = random_range(padding_,xMaxWidth);
 			idleTimer--
 		} else {
+			
+			if x > follow.bbox_right - 25 {
+				x = follow.bbox_right - 25;
+			}
+			
+			if x < follow.bbox_left + 25 {
+				x = follow.bbox_left + 25;
+			}
 
 			sprite_index = Frog_spr;
-			if (x < (follow.x + xDist)) {
+			if (x < (follow.x + xDist)) and (x < follow.bbox_right - 25 and x > follow.bbox_left + 25){
 				
 				if x + hSpeed * 3 > (follow.x + xDist) {
 					idleTimer = irandom_range(30,120);	
@@ -50,7 +70,7 @@ switch currentState {
 				x += hSpeed;
 			}
 			
-			if (x > (follow.x + xDist)){
+			if (x > (follow.x + xDist)) and (x < follow.bbox_right - 25 and x > follow.bbox_left + 25){
 				
 				if x - hSpeed * 3 < (follow.x + xDist) {
 					idleTimer = irandom_range(30,120);	
@@ -82,6 +102,10 @@ switch currentState {
 	break;
 	
 	case enemyState.attacking:
+	
+		if hSpeed == 0 and sprite_index != Frog_attack_spr{
+			sprite_index =  Frog_idle_spr;
+		}
 		
 		if sprite_index == Frog_attack_spr {
 			if image_index >= image_number - 1 {
@@ -94,7 +118,7 @@ switch currentState {
 			
 			if shootCool > 0 {
 			
-				if instance_exists(oPlayer) and (point_distance(x,y,oPlayer.x,y) > (sprite_get_bbox_right(Frog_attack_spr) - sprite_get_bbox_left(Frog_attack_spr))){
+				if instance_exists(oPlayer) and (point_distance(x,y,oPlayer.x,y) > (sprite_get_bbox_right(Frog_attack_spr) - sprite_get_bbox_left(Frog_attack_spr))) and (x < follow.bbox_right - 25 and x > follow.bbox_left + 25){
 					if oPlayer.x > x {
 						x += hSpeed;
 					} else {
@@ -122,7 +146,7 @@ switch currentState {
 				}
 			}
 
-			if instance_exists(oPlayer) {
+			if instance_exists(oPlayer){
 				if oPlayer.x > x {
 					image_xscale = -1;	
 				} else {

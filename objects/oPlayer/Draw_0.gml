@@ -3,8 +3,8 @@
 
 draw_self();
 
-//draw_text(x,y,global.eventRange);
-//draw_text(x + 20,y,global.eventActive);
+//draw_text(x,y,ds_list_size(global.totalEnemyList));
+//draw_text(x + 40,y,ds_list_size(global.enemyList));
 
 
 

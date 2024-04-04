@@ -33,14 +33,18 @@ switch currentGameState {
 	break;
 	
 	case gameState.Play:
-	
-		global.UIAlpha = lerp(global.UIAlpha,1,0.1);
+		
+		if global.eventActive == false {
+			global.UIAlpha = lerp(global.UIAlpha,1,0.1);
+		}
 	
 		myScoreTimer--;
 		
 		if myScoreTimer < 0 {
 		myScore++;
 		scoreWatcher++;
+		enemyAddTimer++;
+		trapEnemyAddTimer++;
 		myScoreTimer = 5;
 		}
 		
@@ -54,7 +58,7 @@ switch currentGameState {
 		
 		if randomNum == global.eventRange {
 			oEventManager.beginEvent();
-			global.eventRange = 5;
+			global.eventRange = global.eventRangeMax;
 		} else {
 			global.eventRange--;
 		}
@@ -62,13 +66,72 @@ switch currentGameState {
 		scoreWatcher = 0;	
 		}
 		
+		#region Enemy states manager
+			
+			if enemyAddTimer > enemyAddTimerMax {
+				
+				if !ds_list_empty(global.totalEnemyList) {
+					var randChoiceInt = irandom(ds_list_size(global.totalEnemyList) - 1);
+					var randomChoiceValue = ds_list_find_value(global.totalEnemyList, randChoiceInt);
+				
+					ds_list_add(global.enemyList, randomChoiceValue);
+					ds_list_delete(global.totalEnemyList,randChoiceInt);
+				}
+				
+				enemyAddTimerMax = irandom_range(150,200);
+				enemyAddTimer = 0;
+			}
+			
+			if trapEnemyAddTimer > trapEnemyAddTimerMax {
+				
+				if !ds_list_empty(global.trapEnemyList) {
+					var randChoiceInt = irandom(ds_list_size(global.trapEnemyList) - 1);
+					var randomChoiceValue = ds_list_find_value(global.trapEnemyList, randChoiceInt);
+
+					switch (randomChoiceValue) {
+					
+						case "flyTop":
+							global.spawnFlyTop = true;
+						break;
+						
+						case "flySide":
+							global.spawnFlyChase = true;
+						break;
+					
+					}
+
+					ds_list_delete(global.trapEnemyList,randChoiceInt);
+				}
+			
+				trapEnemyAddTimerMax = irandom_range(300,360);
+				trapEnemyAddTimer = 0;
+			}
+			
+		#endregion
+		
+		#region States manager
+			
+			if myScore < 1000 {
+				global.eventRangeMax = 3;
+			} else if myScore >= 1000 and myScore < 2000{
+					global.eventRangeMax = 2;
+					global.enemyCombAmt = 3;
+			} else if myScore >= 2000 and myScore < 3000 {
+				global.eventRangeMax = 1;
+			} else if myScore >= 3000 {
+				
+			}
+			
+		#endregion
+		
+		#region //SPAWNING OBJECTS REGION
 		if platform_spawn_Timer > 0 {
-		platform_spawn_Timer--;	
+			platform_spawn_Timer--;	
 		} else {
 		
 			var myPlat = instance_create_layer(room_width + 20, y,"Objects_below", Platform_obj);
 		
-		platform_spawn_Timer = 120;
+			platform_spawn_Timer = 120;
 		}
 		
 		if global.spawnTraps {
@@ -82,7 +145,7 @@ switch currentGameState {
 			}
 		}
 		
-		if global.spawnEnemies {
+		if global.spawnEnemies and global.spawnFlyChase{
 			if flyEnemyTimer > 0 {
 			flyEnemyTimer--;	
 			} else {
@@ -99,7 +162,7 @@ switch currentGameState {
 			}
 		}
 		
-		if global.spawnEnemies {
+		if global.spawnEnemies and global.spawnFlyTop{
 			if spawnDropTimer > 0 {
 			spawnDropTimer--;	
 			} else {
@@ -109,6 +172,7 @@ switch currentGameState {
 				spawnDropTimer = irandom_range(480,640);
 			}
 		}
+		#endregion
 	
 	break;
 	
@@ -127,7 +191,7 @@ switch currentGameState {
 		}
 		
 		with (Enemy_parent) {
-			if (object_index != Meele_range_enemy_obj) and (object_index != Dropping_enemy_obj){
+			if (object_index != Meele_range_enemy_obj) and (object_index != Dropping_enemy_obj) and (object_index != Dropping_enemy_event){
 			currentState = enemyState.walking;	
 			image_xscale = 1;
 			}

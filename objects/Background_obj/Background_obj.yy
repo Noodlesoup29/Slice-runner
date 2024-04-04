@@ -12,7 +12,10 @@
     "name": "Terrain",
     "path": "folders/Objects/Terrain.yy",
   },
-  "parentObjectId": null,
+  "parentObjectId": {
+    "name": "Pause_parent",
+    "path": "objects/Pause_parent/Pause_parent.yy",
+  },
   "persistent": false,
   "physicsAngularDamping": 0.1,
   "physicsDensity": 0.5,

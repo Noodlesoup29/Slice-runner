@@ -27,6 +27,8 @@ switch currentState {
 			myPart_.direction = (i * 36) + (random_range(-10,10));
 		}
 		
+		dropCoin();
+		
 		instance_destroy();
 	
 	break;

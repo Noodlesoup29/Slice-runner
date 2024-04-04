@@ -3,7 +3,7 @@
 
 with (other) {
 	if dashGraceTimer <= 0{
-		currentState = playerState.death;
+		loseHp();
 	}
 }
 

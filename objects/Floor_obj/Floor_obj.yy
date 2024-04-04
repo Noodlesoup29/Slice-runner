@@ -12,7 +12,10 @@
     "name": "Terrain",
     "path": "folders/Objects/Terrain.yy",
   },
-  "parentObjectId": null,
+  "parentObjectId": {
+    "name": "Pause_parent",
+    "path": "objects/Pause_parent/Pause_parent.yy",
+  },
   "persistent": false,
   "physicsAngularDamping": 0.1,
   "physicsDensity": 0.5,
@@ -29,8 +32,8 @@
   "properties": [],
   "solid": false,
   "spriteId": {
-    "name": "Floor_spr",
-    "path": "sprites/Floor_spr/Floor_spr.yy",
+    "name": "Floor2_spr",
+    "path": "sprites/Floor2_spr/Floor2_spr.yy",
   },
   "spriteMaskId": null,
   "visible": true,

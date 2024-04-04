@@ -8,18 +8,14 @@ image_index = irandom(image_number - 1);
 
 function disperseDirectional(speed_, speedMult_, direction_, alphaMult_, disTimer_) {
 	
-	/// @description disperseDirectional(speed_, speedMult_, direction_, alphaMult_, disTimer_);
-	/// @param speed_
-	/// @param speedMult_
-	/// @param direction_
-	/// @param alphaMult_
-	/// @param disTimer_
-	
 	speed = argument0;
 	spdMult = speedMult_;
 	direction = direction_;
 	mult = alphaMult_;
 	timer = disTimer_;
+	
+	image_xscale = 0.5;
+	image_yscale = 0.5;
 	
 }
 

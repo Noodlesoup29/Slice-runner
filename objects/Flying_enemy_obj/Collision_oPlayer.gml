@@ -4,6 +4,6 @@
 
 if other.currentState != playerState.dashing {
 	if other.dashGraceTimer <= 0 {
-		other.currentState = playerState.death;
+		other.loseHp();
 	}
 }

@@ -11,7 +11,7 @@
   "overriddenProperties": [],
   "parent": {
     "name": "Dropping enemy",
-    "path": "folders/Objects/Threats/Enemies/Dropping enemy.yy",
+    "path": "folders/Objects/3Threats/Enemies/Dropping enemy.yy",
   },
   "parentObjectId": {
     "name": "Enemy_parent",

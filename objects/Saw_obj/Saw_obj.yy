@@ -4,12 +4,13 @@
   "name": "Saw_obj",
   "eventList": [
     {"resourceType":"GMEvent","resourceVersion":"1.0","name":"","collisionObjectId":{"name":"oPlayer","path":"objects/oPlayer/oPlayer.yy",},"eventNum":0,"eventType":4,"isDnD":false,},
+    {"resourceType":"GMEvent","resourceVersion":"1.0","name":"","collisionObjectId":{"name":"oPlayerTutorial","path":"objects/oPlayerTutorial/oPlayerTutorial.yy",},"eventNum":0,"eventType":4,"isDnD":false,},
   ],
   "managed": true,
   "overriddenProperties": [],
   "parent": {
     "name": "Obstacles",
-    "path": "folders/Objects/Threats/Obstacles.yy",
+    "path": "folders/Objects/3Threats/Obstacles.yy",
   },
   "parentObjectId": {
     "name": "Obstacles_parent",

@@ -1,0 +1,42 @@
+{
+  "resourceType": "GMObject",
+  "resourceVersion": "1.0",
+  "name": "Enemy_effects_tab",
+  "eventList": [
+    {"resourceType":"GMEvent","resourceVersion":"1.0","name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,},
+    {"resourceType":"GMEvent","resourceVersion":"1.0","name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,},
+  ],
+  "managed": true,
+  "overriddenProperties": [
+    {"resourceType":"GMOverriddenProperty","resourceVersion":"1.0","name":"","objectId":{"name":"Shop_btn_parent","path":"objects/Shop_btn_parent/Shop_btn_parent.yy",},"propertyId":{"name":"myText","path":"objects/Shop_btn_parent/Shop_btn_parent.yy",},"value":"\"Effects\"",},
+  ],
+  "parent": {
+    "name": "Buttons",
+    "path": "folders/Objects/Shop room/Buttons.yy",
+  },
+  "parentObjectId": {
+    "name": "Shop_btn_parent",
+    "path": "objects/Shop_btn_parent/Shop_btn_parent.yy",
+  },
+  "persistent": false,
+  "physicsAngularDamping": 0.1,
+  "physicsDensity": 0.5,
+  "physicsFriction": 0.2,
+  "physicsGroup": 1,
+  "physicsKinematic": false,
+  "physicsLinearDamping": 0.1,
+  "physicsObject": false,
+  "physicsRestitution": 0.1,
+  "physicsSensor": false,
+  "physicsShape": 1,
+  "physicsShapePoints": [],
+  "physicsStartAwake": true,
+  "properties": [],
+  "solid": false,
+  "spriteId": {
+    "name": "Shop_tab_spr",
+    "path": "sprites/Shop_tab_spr/Shop_tab_spr.yy",
+  },
+  "spriteMaskId": null,
+  "visible": true,
+}

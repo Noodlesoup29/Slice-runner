@@ -11,9 +11,12 @@
   "overriddenProperties": [],
   "parent": {
     "name": "1Event items",
-    "path": "folders/Objects/Threats/1Event items.yy",
+    "path": "folders/Objects/3Threats/1Event items.yy",
   },
-  "parentObjectId": null,
+  "parentObjectId": {
+    "name": "Pause_parent",
+    "path": "objects/Pause_parent/Pause_parent.yy",
+  },
   "persistent": false,
   "physicsAngularDamping": 0.1,
   "physicsDensity": 0.5,

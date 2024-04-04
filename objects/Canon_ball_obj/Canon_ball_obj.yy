@@ -12,9 +12,12 @@
   "overriddenProperties": [],
   "parent": {
     "name": "Ranged enemy",
-    "path": "folders/Objects/Threats/Enemies/Ranged enemy.yy",
+    "path": "folders/Objects/3Threats/Enemies/Ranged enemy.yy",
   },
-  "parentObjectId": null,
+  "parentObjectId": {
+    "name": "Pause_parent",
+    "path": "objects/Pause_parent/Pause_parent.yy",
+  },
   "persistent": false,
   "physicsAngularDamping": 0.1,
   "physicsDensity": 0.5,

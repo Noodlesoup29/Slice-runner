@@ -6,17 +6,17 @@ if y > other.y and other.vSpeed > 0 {
 		if other.dashGraceTimer <= 0 {
 			if sprite_index == Frog_attack_spr {
 				if (image_index >= 8 and image_index < image_number - 1) {
-					other.currentState = playerState.death;
+					other.loseHp();
 				}
 			} else {
-				other.currentState = playerState.death;
+				other.loseHp();
 			}
 		}
 	}
 }
 
 if other.currentState == playerState.dashing{
-	other.dashCoolDown = 0;
+	givePlayerDashBack()
 	currentState = enemyState.death;
 }
 

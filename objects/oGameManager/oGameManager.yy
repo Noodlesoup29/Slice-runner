@@ -11,10 +11,13 @@
   "managed": true,
   "overriddenProperties": [],
   "parent": {
-    "name": "Managers",
-    "path": "folders/Objects/Managers.yy",
+    "name": "1Managers",
+    "path": "folders/Objects/1Managers.yy",
   },
-  "parentObjectId": null,
+  "parentObjectId": {
+    "name": "Pause_parent",
+    "path": "objects/Pause_parent/Pause_parent.yy",
+  },
   "persistent": false,
   "physicsAngularDamping": 0.1,
   "physicsDensity": 0.5,

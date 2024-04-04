@@ -15,7 +15,7 @@ if delete_ == false {
 
 } else {
 	
-	image_alpha = lerp(0,image_alpha,0.05);
+	image_alpha = lerp(0,image_alpha,0.8);
 	
 	if image_alpha - 0.1 < 0 {
 		instance_create_layer(x + 100, y, "Objects_below", Flying_enemy_obj);

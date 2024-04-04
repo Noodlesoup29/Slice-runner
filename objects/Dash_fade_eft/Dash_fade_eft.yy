@@ -9,10 +9,13 @@
   "managed": true,
   "overriddenProperties": [],
   "parent": {
-    "name": "Effects",
-    "path": "folders/Objects/Effects.yy",
+    "name": "5Effects",
+    "path": "folders/Objects/5Effects.yy",
   },
-  "parentObjectId": null,
+  "parentObjectId": {
+    "name": "Parent_eft",
+    "path": "objects/Parent_eft/Parent_eft.yy",
+  },
   "persistent": false,
   "physicsAngularDamping": 0.1,
   "physicsDensity": 0.5,

@@ -4,7 +4,7 @@
 
 if y < other.y and other.vSpeed < 0 {
 	with (other) {
-		currentState = playerState.death;	
+		loseHp();
 	}
 }
 

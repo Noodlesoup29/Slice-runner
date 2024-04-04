@@ -10,9 +10,12 @@
   "overriddenProperties": [],
   "parent": {
     "name": "Flying enemy",
-    "path": "folders/Objects/Threats/Enemies/Flying enemy.yy",
+    "path": "folders/Objects/3Threats/Enemies/Flying enemy.yy",
   },
-  "parentObjectId": null,
+  "parentObjectId": {
+    "name": "Pause_parent",
+    "path": "objects/Pause_parent/Pause_parent.yy",
+  },
   "persistent": false,
   "physicsAngularDamping": 0.1,
   "physicsDensity": 0.5,

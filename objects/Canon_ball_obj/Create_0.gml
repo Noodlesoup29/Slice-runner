@@ -7,6 +7,8 @@ speedMax = random_range(2,3);
 chose_dir = 0;
 timer = 120;
 
+particleTimer = 0;
+
 alarm[0] = 180;
 
 directionOneTime = true;

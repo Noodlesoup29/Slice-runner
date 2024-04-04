@@ -7,7 +7,7 @@
   "overriddenProperties": [],
   "parent": {
     "name": "Hiddens",
-    "path": "folders/Objects/Managers/Hiddens.yy",
+    "path": "folders/Objects/1Managers/Hiddens.yy",
   },
   "parentObjectId": null,
   "persistent": false,

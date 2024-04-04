@@ -5,21 +5,5 @@ ogX = x;
 ogY = y;
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+cloudSpawnTimer = 0;
 

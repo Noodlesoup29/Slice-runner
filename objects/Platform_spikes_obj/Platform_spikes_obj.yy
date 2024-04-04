@@ -10,7 +10,7 @@
   "overriddenProperties": [],
   "parent": {
     "name": "Obstacles",
-    "path": "folders/Objects/Threats/Obstacles.yy",
+    "path": "folders/Objects/3Threats/Obstacles.yy",
   },
   "parentObjectId": {
     "name": "Obstacles_parent",

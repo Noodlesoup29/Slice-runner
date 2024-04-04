@@ -4,7 +4,7 @@
 if y > other.y and other.vSpeed > 0 {
 	with (other) {
 		if dashGraceTimer <= 0{
-			currentState = playerState.death;
+			loseHp();
 		}
 	}
 }

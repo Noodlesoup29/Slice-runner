@@ -59,7 +59,7 @@ switch currentState {
 		
 		if instance_exists(oPlayer) {
 			if oPlayer.x > x {
-				x += 0.5;
+				x += 0;
 			} else {
 				x -= 1;
 			}

@@ -1,8 +1,6 @@
 /// @description Insert description here
 // You can write your code in this editor
 
-//79, 128, 176
-
 image_xscale = random_range(3,9);
 
 var loc1_ = 197;
@@ -13,13 +11,11 @@ ds_list_add(yPlace, loc1_);
 ds_list_add(yPlace, loc2_);
 
 var lengthOfList = ds_list_size(yPlace) - 1;
-
 if global.platformSwitch == 1 {
 	y = ds_list_find_value(yPlace, lengthOfList);
 } else if global.platformSwitch == -1 {
 	y = ds_list_find_value(yPlace, lengthOfList - 1);
 }
-
 global.platformSwitch = -global.platformSwitch;
 
 while (place_meeting(x,y,Platform_obj)) {
@@ -34,19 +30,30 @@ while (place_meeting(x,y,Platform_obj)) {
 	
 }
 
-kindOfPlatform = ds_list_create();
-tempDsList = ds_list_create();
-combination = choose(true, false);
 
-ds_list_add(tempDsList, "nothing");
-ds_list_add(kindOfPlatform, "saw");
-ds_list_add(kindOfPlatform, "normal");
-ds_list_add(kindOfPlatform, "spikes");
-ds_list_add(kindOfPlatform, "ranged");
-ds_list_add(kindOfPlatform, "frog");
+spawnItem = irandom_range(1,10);
+if spawnItem == 10{
+	
+	myItemList = ds_list_create();
+	ds_list_copy(myItemList,global.itemList);
+	
+	var chosenAsset = ds_list_find_value(myItemList, (irandom(ds_list_size(myItemList) - 1)));
+	
+	instance_create_layer(random_range(bbox_left + 25, bbox_right - 25), bbox_top - 4, "Objects_below", chosenAsset);
+	
+}
+
+kindOfPlatform = ds_list_create();
+ds_list_copy(kindOfPlatform, global.enemyList);
+
+if oGameManager.myScore < 1000 {
+combination = choose(true, false);
+} else {
+combination = true;	
+}
 
 if combination {
-	atkAmt = 2;	
+	atkAmt = irandom_range(2,global.enemyCombAmt);	
 } else {
 	atkAmt = 1;	
 }

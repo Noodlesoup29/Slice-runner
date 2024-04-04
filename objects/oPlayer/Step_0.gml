@@ -45,68 +45,103 @@ if oGameManager.currentGameState == gameState.Play {
 			fadeGraceTimer--	
 		}
 		
+		if shieldCount >= 1 {
+			if myShield == noone {
+				myShield = instance_create_depth(x,bbox_bottom - 10,depth - 1, Shield_bubble_obj);	
+				myShield.follow = id;
+			}
+		} else {
+			if myShield != noone {
+				myShield.delete_ = true;
+				myShield = noone;
+			}
+		}
+		
+		if invince_frames <= 0 {
+			
+			if changeHitStats {
+				image_alpha = 1;
+				changeHitStats = false;
+			}
+			
+			if hit {
+			
+				if shieldCount == 0 {
+					currentState = playerState.death;	
+				} else {
+					
+					if myShield != noone {
+						var myShieldEft = instance_create_depth(x,y,depth - 2, Bubble_hit_eft);
+						myShieldEft.follow = self;
+					}
+					
+					shieldCount--;	
+				}
+				oCamera.beginShake(true,20);
+			
+			invince_frames = 120;
+			hit = false;
+			}
+		} else {
+			if alphaChange {
+				if image_alpha > 0 {
+					image_alpha -= 0.1;	
+				} else {
+					alphaChange = false;	
+				}
+			} else {
+				if image_alpha < 1 {
+					image_alpha += 0.1;	
+				} else {
+					alphaChange = true;	
+				}
+			}
+			changeHitStats =true;
+			hit = false;
+			invince_frames--;
+		}
+		
+		#region Dashing stuff
+		
 		if dashGraceTimer > 0 {
 			dashGraceTimer--;	
 		}
 		
-		if dashCoolDown > 0 {
-			dashCoolDown--;	
-		} else {
-			if keySpace {
-				
-				dashDist = 125;
-				
-				if keyA {
-					dashDist /= 1.25;
-					if dashDist > 0 {
-					dashDist = -abs(dashDist);
-					}
-					hSpeed = -6;	
-				} else {
-					if dashDist < 0 {
-					dashDist = abs(dashDist);
-					}
-					hSpeed = 6;
-				}
-				oCamera.beginShake(true,20);
-				sprite_index = Player_dash_spr;
-				image_index = 0;
-				
-				if place_meeting(x + dashDist,y,Solid_obj) {
-					
-					var inst_ = instance_nearest(x + dashDist,y,Solid_obj);
-					
-					if dashDist > 0 {
-					dashX = x + (inst_.bbox_left - bbox_right) - 20;
-					} else {
-					dashX = x + (inst_.bbox_right - bbox_left) + 20;
-					}
-					
-				} else {
-					dashX = x + dashDist;	
-				}
-				
-				var myDashEft = instance_create_depth(x,y,depth,Dash_eft);
-				
-				if dashDist < 0 {
-					myDashEft.image_xscale = -1;	
-				}
-				
-				for (var i = 0; i < 10; i++) {
-					var myParticle = instance_create_depth(x,y + random_range(-5,5),depth,Particle_eft);
-					myParticle.speed = random_range(3,5);
-					myParticle.direction = random_range(150,210);
-					
-					if dashDist < 0 {
-						myDashEft.direction += 180;	
-					}
-				}
-				
-				oGameManager.dashUIColor = #FFFFFF;
-				dashCoolDown = global.dashTimerMax;
-				currentState = playerState.dashing;	
-			}
+		if dashCoolDown < global.dashTimerMax {
+			dashCoolDown++;	
 		}
+		
+		if dashCoolDown >= dashUISections * 3 {
+			dashBool2 = true;
+			if dashBool1 {
+				oGameManager.dashUIColor = #FFFFFF;
+				dashBool1 = false;
+			}
+			activateDash(dashUISections * 2);
+			
+		} else if dashCoolDown >= dashUISections * 2{
+			
+			activateDash(dashUISections * 1);
+			dashBool1 = true;
+			if dashBool2 {
+				oGameManager.dashUIColor = #FFFFFF;
+				dashBool2 = false;
+			}
+			
+		} else if dashCoolDown >= dashUISections{
+			dashBool2 = true;
+			if dashBool1 {
+				oGameManager.dashUIColor = #FFFFFF;
+				dashBool1 = false;
+			}
+			activateDash(0);
+			
+		} else {
+			dashBool1 = true;
+			dashBool2 = true;
+		}
+		
+		#endregion
 	
 		if aerial {
 			
@@ -179,6 +214,7 @@ if oGameManager.currentGameState == gameState.Play {
 		image_index = image_number - 1;
 	}
 	
+	
 	var myFade = instance_create_depth(x,y,depth, Dash_fade_eft);
 	myFade.image_speed = 0;
 	myFade.image_index = image_index;
@@ -187,10 +223,8 @@ if oGameManager.currentGameState == gameState.Play {
 	fadeGraceTimer = 15;
 	dashGraceTimer = 30;
 	vSpeed = 0;
-
-	x = lerp(x,dashX,0.2);
 	
-	if (x > dashX and dashDist > 0) or (x < dashX and dashDist < 0){
+	if (x > dashX and dashDist > 0) or (x < dashX and dashDist < 0) or place_meeting(x,y,Solid_obj){
 		if dashDist > 0 {
 			hSpeed = 4;
 		} else {
@@ -198,6 +232,13 @@ if oGameManager.currentGameState == gameState.Play {
 		}
 		vSpeed = 2;
 		currentState = playerState.walking;	
+		exit;
+	}
+
+	if dashDist > 0 {
+	x = lerp(x,dashX,0.2);
+	} else {
+	x = lerp(dashX,x,0.8);
 	}
 	
 	break;
@@ -234,19 +275,10 @@ if oGameManager.currentGameState == gameState.Lose {
 	}
 }
 
+if keyboard_check(vk_right) {
 
+}
 
+if keyboard_check(vk_left) {
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+}
