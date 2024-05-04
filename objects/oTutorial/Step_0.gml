@@ -1,8 +1,17 @@
 /// @description Insert description here
 // You can write your code in this editor
 
+if keyboard_check(vk_escape) {
+	escTimer++;	
+} else {
+	if escTimer > 0 {
+		escTimer--;	
+	}
+}
 
-
+if escTimer > 120 {
+	transitionStart(Play_game,Fade_in,Fade_out);
+}
 
 switch tutorialState {
 
@@ -200,7 +209,7 @@ switch tutorialState {
 	
 		textWidth = 400;
 	
-		basicTextTimed("Basically, if you dash at an enemy when the bar if full, you will regain your dash back!", 240);
+		basicTextTimed("Basically, if you dash at an enemy when the bar is full, you will regain your dash back!", 240);
 	
 	break;
 	

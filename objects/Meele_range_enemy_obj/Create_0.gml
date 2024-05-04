@@ -8,3 +8,4 @@ setValues = true;
 idleTimer = irandom_range(30,120);
 hSpeed = 1;
 shootCool = 100;
+mySound = noone;

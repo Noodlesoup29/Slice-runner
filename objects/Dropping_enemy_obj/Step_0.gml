@@ -67,6 +67,12 @@ switch currentState {
 		
 		if image_index >= 2 {
 			y += vSpeed 	
+			
+			if playSound {
+				audio_play_sound(Fly_dash_snd,1,false, 0.6);
+				playSound = false
+			}
+			
 			if vSpeed < 8 {
 				vSpeed += 0.1;
 			}
@@ -100,6 +106,7 @@ switch currentState {
 	} else {
 		
 		if fallOneTime {
+			audio_play_sound(Fly_smash_snd,1,false);
 			oCamera.beginShake(true,25);
 			sprite_index = Drop_enemy_land_spr;
 			image_index = 0;

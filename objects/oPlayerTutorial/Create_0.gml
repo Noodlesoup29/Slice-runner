@@ -57,6 +57,7 @@ if x < room_width / 2 {
 var _movingPlat = instance_place(x,y + max(1,vSpeed), Tutorial_platform_obj);
 if (_movingPlat and bbox_bottom - 1 <= _movingPlat.bbox_top) {
 if keyboard_check_pressed(ord("S")) {
+	audio_play_sound(Player_fall_platform_snd,1,false);
 	y += 2;
 }
 if !keyboard_check_pressed(ord("S")) {
@@ -114,8 +115,9 @@ function activateDash(timerSet_) {
 			}
 			hSpeed = 6;
 		}
+		audio_play_sound(Player_dash_snd,1,false);
 		oCamera.beginShake(true,20);
-		sprite_index = Player_dash_spr;
+		sprite_index = Robot_dash_spr;
 		image_index = 0;
 				
 		if place_meeting(x + dashDist,y,Solid_obj) {

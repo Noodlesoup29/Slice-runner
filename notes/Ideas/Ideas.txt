@@ -1,2 +1,3 @@
 
 -Event idea: Laser thing like in jetpack joyride
+-Skip tutoprial (escape)

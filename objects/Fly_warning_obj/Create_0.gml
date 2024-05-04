@@ -7,22 +7,4 @@ delete_ = false;
 
 timer = irandom_range(60,180);
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+audio_play_sound(Fly_warning_snd,1,false);

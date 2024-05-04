@@ -32,8 +32,8 @@
   "properties": [],
   "solid": false,
   "spriteId": {
-    "name": "Player_dash_spr",
-    "path": "sprites/Player_dash_spr/Player_dash_spr.yy",
+    "name": "Robot_dash_spr",
+    "path": "sprites/Robot_dash_spr/Robot_dash_spr.yy",
   },
   "spriteMaskId": null,
   "visible": true,

@@ -35,7 +35,7 @@
   "origin": 9,
   "parent": {
     "name": "Dropping enemy",
-    "path": "folders/Sprites/Enemies/Dropping enemy.yy",
+    "path": "folders/Sprites/Threats/Enemies/Dropping enemy.yy",
   },
   "preMultiplyAlpha": false,
   "sequence": {

@@ -26,7 +26,7 @@
   "origin": 9,
   "parent": {
     "name": "Normal enemy",
-    "path": "folders/Sprites/Enemies/Normal enemy.yy",
+    "path": "folders/Sprites/Threats/Enemies/Normal enemy.yy",
   },
   "preMultiplyAlpha": false,
   "sequence": {

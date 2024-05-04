@@ -9,7 +9,7 @@ global.UIAlpha = 0;
 dashUIAmt = 0;
 dashUIColor = #64D88C;
 
-global.dashTimerMax = 1080;
+global.dashTimerMax = 840;
 global.eventRangeMax = 3;
 global.enemyCombAmt = 2;
 
@@ -19,6 +19,9 @@ global.speedMultiplier = 1;
 global.globalSpeed = 2;
 global.platformSwitch = choose(-1,1);
 global.eventRange = global.eventRangeMax;
+global.spawnFast = false;
+
+coinsCollected = 0;
 
 #region ds list enemt stuff
 
@@ -38,10 +41,12 @@ ds_list_add(global.trapEnemyList, "flySide");
 
 global.spawnFlyTop = false;
 global.spawnFlyChase = false;
+global.spawnLaser = true;
 enemyAddTimer = 0;
-enemyAddTimerMax = irandom_range(150,200);
+enemyAddTimerMax = irandom_range(120,180);
 trapEnemyAddTimer = 0;
-trapEnemyAddTimerMax = irandom_range(300,360);
+trapEnemyAddTimerMax = irandom_range(120,180);
+coinGiveTimer = 0;
 changeTime = true;
 
 #endregion
@@ -60,8 +65,9 @@ scoreWatcher = 0;
 
 platform_spawn_Timer = 0;
 spawnSpikeTimer = irandom_range(60,180);
-flyEnemyTimer = irandom_range(480,640);
-spawnDropTimer = irandom_range(480,640);
+flyEnemyTimer = 0; //irandom_range(480,640)
+spawnDropTimer = 0; //irandom_range(480,640)
+spawnLaserTimer = irandom_range(180,360);
 
 loseValueChange = true;
 

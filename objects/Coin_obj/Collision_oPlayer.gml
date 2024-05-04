@@ -3,7 +3,12 @@
 
 
 if speed < 0 {
-	global.coins++;
+	
+	if audio_is_playing(Coin_collect_snd) {
+		audio_stop_sound(Coin_collect_snd);	
+	}
+	audio_play_sound(Coin_collect_snd,1,false);
+	oGameManager.coinsCollected++;
 	instance_destroy();	
 }
 

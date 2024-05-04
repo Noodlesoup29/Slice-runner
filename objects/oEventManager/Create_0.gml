@@ -6,9 +6,19 @@ chosenEvent = "";
 currentState = eventState.initiate;
 
 function addAllEvents() {
-	ds_list_add(allEvents,"spikes");
-	ds_list_add(allEvents,"fly-enemy-swarm");
-	ds_list_add(allEvents,"fly-enemy-drop");
+	
+	var canCreate = ds_list_size(global.trapEnemyList);
+	
+	if canCreate == 0 {
+		
+		//Short events
+		ds_list_add(allEvents,"spikes");
+		ds_list_add(allEvents,"fly-enemy-swarm");
+		
+		//Long events
+		ds_list_add(allEvents,"fly-enemy-drop");
+	}
+	
 }
 
 function resetEventState() {
@@ -18,6 +28,7 @@ function resetEventState() {
 	global.spawnTraps = true;
 	global.spawnFlyChase = true;
 	global.spawnFlyTop = true;
+	global.spawnFast = false;
 }
 
 function beginEvent() {
@@ -35,7 +46,15 @@ function beginEvent() {
 	
 	switch (chosenEvent) {
 		
+		default:
+			global.eventActive = false;
+			global.eventRange = global.eventRangeMax;
+		break;
+		
 		case "spikes":
+		
+			var myInst_ = instance_create_depth(oPlayer.x,oPlayer.y,oPlayer.depth, Alert_obj);
+			myInst_.follow = oPlayer;
 		
 			global.spawnEnemies = true;
 			global.spawnTraps = false;
@@ -47,6 +66,9 @@ function beginEvent() {
 		break;
 		
 		case "fly-enemy-swarm":
+		
+			var myInst_ = instance_create_depth(oPlayer.x,oPlayer.y,oPlayer.depth, Alert_obj);
+			myInst_.follow = oPlayer;
 			
 			global.spawnEnemies = true;
 			global.spawnTraps = true;
@@ -60,11 +82,15 @@ function beginEvent() {
 		break;
 		
 		case "fly-enemy-drop":
+		
+			var myInst_ = instance_create_depth(oPlayer.x,oPlayer.y,oPlayer.depth, Alert_obj);
+			myInst_.follow = oPlayer;
 			
 			global.spawnEnemies = false;
 			global.spawnTraps = true;
 			global.spawnFlyChase = false;
 			global.spawnFlyTop = false;
+			global.spawnFast = true;
 			
 			beginDrop = false;
 			initiateTimer = 0;

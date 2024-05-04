@@ -3,7 +3,7 @@
 
 CollisionsTutorial();
 
-mask_index = Player_spr;
+mask_index = Robot_spr;
 
 var keyA = keyboard_check(ord("A"));
 var keyS = keyboard_check(ord("S"));
@@ -25,7 +25,6 @@ if canMove {
 		if vSpeed == 0 {
 			aerial = false;
 		} else {
-			
 			aerial = true;
 		}
 		vSpeed += grav;
@@ -97,6 +96,7 @@ if canMove {
 		if dashCoolDown >= dashUISections * 3 {
 			dashBool2 = true;
 			if dashBool1 {
+				audio_play_sound(Dash_section_snd,1,false);
 				oTutorial.dashUIColor = #FFFFFF;
 				dashBool1 = false;
 			}
@@ -107,6 +107,7 @@ if canMove {
 			activateDash(dashUISections * 1);
 			dashBool1 = true;
 			if dashBool2 {
+				audio_play_sound(Dash_section_snd,1,false);
 				oTutorial.dashUIColor = #FFFFFF;
 				dashBool2 = false;
 			}
@@ -114,6 +115,7 @@ if canMove {
 		} else if dashCoolDown >= dashUISections{
 			dashBool2 = true;
 			if dashBool1 {
+				audio_play_sound(Dash_section_snd,1,false);
 				oTutorial.dashUIColor = #FFFFFF;
 				dashBool1 = false;
 			}
@@ -142,7 +144,7 @@ if canMove {
 			
 			if vSpeed <= 0 {
 				
-				sprite_index = Player_jump_spr;
+				sprite_index = global.jumpSprite;
 				
 				if keyWHold {
 					grav = lerp(0.2,grav, .2);	
@@ -150,7 +152,7 @@ if canMove {
 					grav = 0.4;	
 				}
 			} else {
-				sprite_index = Player_fall_spr;
+				sprite_index = global.fallSprite;
 				grav = 0.4
 			}
 			
@@ -162,7 +164,7 @@ if canMove {
 				valueReset = false;
 			}
 			
-			sprite_index = Player_spr;
+			sprite_index = global.playerSprite;
 			
 			if keyA {
 				hSpeed = lerp(hSpeed,-maxSpeed,0.05);
@@ -181,7 +183,7 @@ if canMove {
 				for (var i = 0; i < 10; i++) {
 					instance_create_depth(x,bbox_bottom,depth - 1,Dirt_particle_eft);	
 				}
-				
+				audio_play_sound(Player_jump_snd,1,false);
 				vSpeed = -6;	
 			}
 			
@@ -191,7 +193,7 @@ if canMove {
 	
 	case playerState.dashing:
 	
-	sprite_index = Player_dash_spr;
+	sprite_index = global.dashSprite;
 	
 	if image_index >= image_number - 1 {
 		image_index = image_number - 1;
@@ -228,6 +230,8 @@ if canMove {
 	
 	case playerState.death:
 	
+
+	
 	break;
 	
 	}
@@ -235,20 +239,10 @@ if canMove {
 		
 }
 
+if keyboard_check(vk_right) {
 
+}
 
+if keyboard_check(vk_left) {
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+}

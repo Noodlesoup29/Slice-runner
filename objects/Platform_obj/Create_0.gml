@@ -30,9 +30,13 @@ while (place_meeting(x,y,Platform_obj)) {
 	
 }
 
+if global.spawnFast {
+	spawnItem = irandom_range(1,2);
+} else {
+	spawnItem = irandom_range(1,10);
+}
 
-spawnItem = irandom_range(1,10);
-if spawnItem == 10{
+if spawnItem == 1{
 	
 	myItemList = ds_list_create();
 	ds_list_copy(myItemList,global.itemList);
@@ -46,7 +50,7 @@ if spawnItem == 10{
 kindOfPlatform = ds_list_create();
 ds_list_copy(kindOfPlatform, global.enemyList);
 
-if oGameManager.myScore < 1000 {
+if oGameManager.myScore < 500 {
 combination = choose(true, false);
 } else {
 combination = true;	

@@ -33,8 +33,8 @@
   "properties": [],
   "solid": false,
   "spriteId": {
-    "name": "Player_spr",
-    "path": "sprites/Player_spr/Player_spr.yy",
+    "name": "Robot_spr",
+    "path": "sprites/Robot_spr/Robot_spr.yy",
   },
   "spriteMaskId": null,
   "visible": true,

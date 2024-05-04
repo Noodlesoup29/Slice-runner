@@ -26,7 +26,7 @@
   "origin": 0,
   "parent": {
     "name": "Explosive enemy",
-    "path": "folders/Sprites/Enemies/Explosive enemy.yy",
+    "path": "folders/Sprites/Threats/Enemies/Explosive enemy.yy",
   },
   "preMultiplyAlpha": false,
   "sequence": {

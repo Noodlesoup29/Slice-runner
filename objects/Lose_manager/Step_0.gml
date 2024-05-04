@@ -17,10 +17,38 @@ if image_xscale + 0.2 >= xScale {
 		
 		createOnce = false;
 	}
+	
+	if timer > 0 {
+		stringFix = " \+" + string(round(coinAmt));
+		timer--;	
+	} else {
+		
+		if coinAmt > 0 {
+			stringFix = " \+" + string(round(coinAmt));
+			
+			currentNum = round(coinAmt);
+			
+			if currentNum != prevNum {
+				audio_play_sound(Coin_count_snd,1,false);
+				prevNum = currentNum;
+			}
+
+			coinAmt -= subtractAmt;
+			displayCoinAmt += subtractAmt;
+		} else {
+			stringFix = " \+0";
+			if secondTimer > 0 {
+				secondTimer--;	
+			} else {
+				stringFix = "";	
+			}
+			
+			displayCoinAmt = global.coins;	
+		}
+		
+	}
 
 }
-
-
 
 
 

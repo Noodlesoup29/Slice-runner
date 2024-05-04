@@ -12,3 +12,6 @@ fadeEft = 0;
 vSpeed = 4;
 fall = true;
 fallOneTime = true;
+playSound = true;
+
+audio_play_sound(Fly_appear_snd,1,false);

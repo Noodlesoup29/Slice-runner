@@ -6,14 +6,3 @@ global.speedMultiplier = 1;
 
 timer = 30;
 doOnce = true;
-
-
-
-
-
-
-
-
-
-
-

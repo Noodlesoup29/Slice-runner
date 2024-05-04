@@ -14,3 +14,5 @@ alarm[0] = 180;
 directionOneTime = true;
 
 delete_ = false;
+
+audio_play_sound(Ranged_shoot_snd,1,false);

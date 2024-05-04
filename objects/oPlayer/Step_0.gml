@@ -3,7 +3,7 @@
 
 Collisions();
 
-mask_index = Player_spr;
+mask_index = Robot_spr;
 
 var keyA = keyboard_check(ord("A"));
 var keyS = keyboard_check(ord("S"));
@@ -25,7 +25,6 @@ if oGameManager.currentGameState == gameState.Play {
 		if vSpeed == 0 {
 			aerial = false;
 		} else {
-			
 			aerial = true;
 		}
 		vSpeed += grav;
@@ -77,6 +76,7 @@ if oGameManager.currentGameState == gameState.Play {
 					
 					shieldCount--;	
 				}
+				audio_play_sound(Player_death_snd,1,false);
 				oCamera.beginShake(true,20);
 			
 			invince_frames = 120;
@@ -114,6 +114,7 @@ if oGameManager.currentGameState == gameState.Play {
 		if dashCoolDown >= dashUISections * 3 {
 			dashBool2 = true;
 			if dashBool1 {
+				audio_play_sound(Dash_section_snd,1,false);
 				oGameManager.dashUIColor = #FFFFFF;
 				dashBool1 = false;
 			}
@@ -124,6 +125,7 @@ if oGameManager.currentGameState == gameState.Play {
 			activateDash(dashUISections * 1);
 			dashBool1 = true;
 			if dashBool2 {
+				audio_play_sound(Dash_section_snd,1,false);
 				oGameManager.dashUIColor = #FFFFFF;
 				dashBool2 = false;
 			}
@@ -131,6 +133,7 @@ if oGameManager.currentGameState == gameState.Play {
 		} else if dashCoolDown >= dashUISections{
 			dashBool2 = true;
 			if dashBool1 {
+				audio_play_sound(Dash_section_snd,1,false);
 				oGameManager.dashUIColor = #FFFFFF;
 				dashBool1 = false;
 			}
@@ -159,7 +162,7 @@ if oGameManager.currentGameState == gameState.Play {
 			
 			if vSpeed <= 0 {
 				
-				sprite_index = Player_jump_spr;
+				sprite_index = global.jumpSprite;
 				
 				if keyWHold {
 					grav = lerp(0.2,grav, .2);	
@@ -167,7 +170,7 @@ if oGameManager.currentGameState == gameState.Play {
 					grav = 0.4;	
 				}
 			} else {
-				sprite_index = Player_fall_spr;
+				sprite_index = global.fallSprite;
 				grav = 0.4
 			}
 			
@@ -179,7 +182,7 @@ if oGameManager.currentGameState == gameState.Play {
 				valueReset = false;
 			}
 			
-			sprite_index = Player_spr;
+			sprite_index = global.playerSprite;
 			
 			if keyA {
 				hSpeed = lerp(hSpeed,-maxSpeed,0.05);
@@ -198,7 +201,7 @@ if oGameManager.currentGameState == gameState.Play {
 				for (var i = 0; i < 10; i++) {
 					instance_create_depth(x,bbox_bottom,depth - 1,Dirt_particle_eft);	
 				}
-				
+				audio_play_sound(Player_jump_snd,1,false);
 				vSpeed = -6;	
 			}
 			
@@ -208,7 +211,7 @@ if oGameManager.currentGameState == gameState.Play {
 	
 	case playerState.dashing:
 	
-	sprite_index = Player_dash_spr;
+	sprite_index = global.dashSprite;
 	
 	if image_index >= image_number - 1 {
 		image_index = image_number - 1;
@@ -268,7 +271,7 @@ if oGameManager.currentGameState == gameState.Lose {
 	hSpeed = 0;
 	vSpeed = 0;
 	
-	sprite_index = Player_death_spr;
+	sprite_index = global.deathSprite;
 	
 	if image_index >= image_number - 2 {
 		instance_destroy();

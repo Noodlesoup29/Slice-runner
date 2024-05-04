@@ -4,6 +4,8 @@ timer--;
 
 x -= global.globalSpeed;
 
+image_angle += 5;	
+
 if timer < 0 {
 image_alpha *= .90;
 }

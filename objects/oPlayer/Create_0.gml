@@ -3,6 +3,12 @@
 
 GODMODE = false;
 
+sprite_index = global.playerSprite;
+
+if sprite_index == Tv_spr {
+	image_xscale = -1;		
+}
+
 hSpeed = 0;
 vSpeed = 0;
 maxSpeed = 2;
@@ -23,7 +29,7 @@ fadeTimer = 0;
 fadeGraceTimer = 0;
 dashUISections = global.dashTimerMax / 3;
 dashBool1 = false;
-dashBool2 = false;
+dashBool2 = false
 
 aerial = false;
 valueReset = true;
@@ -51,8 +57,9 @@ function activateDash(timerSet_) {
 			}
 			hSpeed = 6;
 		}
+		audio_play_sound(Player_dash_snd,1,false);
 		oCamera.beginShake(true,20);
-		sprite_index = Player_dash_spr;
+		sprite_index = global.dashSprite;
 		image_index = 0;
 				
 		if place_meeting(x + dashDist,y,Solid_obj) {

@@ -15,7 +15,7 @@ switch (currentTab) {
 				var cell2_ = "Character_2";
 				var cell3_ = "Character_3";
 				
-				giveCellStats(cell1,"Skin 1", Character_1_shop_spr, 100, "One-time", cell1_);
+				giveCellStats(cell1,"Skin 1", Character_4_shop_spr, 100, "One-time", cell1_);
 				giveCellStats(cell2,"Skin 2", Character_2_shop_spr, 100, "One-time", cell2_);
 				giveCellStats(cell3,"Skin 3", Character_3_shop_spr, 100, "One-time", cell3_);
 				
@@ -203,7 +203,7 @@ switch (currentTab) {
 			
 				var cell1_ = "Line_effect";
 				var cell2_ = "Diamond_effect";
-				var cell3_ = "Spiral_effect";
+				var cell3_ = "Sprial_effect";
 		
 				giveCellStats(cell1,"Line effect", Line_eft_spr, 25, "One-time", cell1_);
 				giveCellStats(cell2,"Diamond effect", Diamond_eft_spr, 25, "One-time", cell2_);

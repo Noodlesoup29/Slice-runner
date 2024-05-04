@@ -19,7 +19,7 @@ if currentGameState == gameState.Play {
 	draw_sprite_ext(Coin_ui,0,0,0,2,2,0,c_white,global.UIAlpha);
 	draw_set_halign(fa_right);
 	draw_set_valign(fa_center);
-	draw_text_transformed((room_width - 59) * 2,60,string(global.coins) + "x",2,2,0);
+	draw_text_transformed((room_width - 59) * 2,60,string(coinsCollected) + "x",2,2,0);
 	
 }
 

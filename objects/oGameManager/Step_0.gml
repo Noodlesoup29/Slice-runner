@@ -4,6 +4,9 @@
 switch currentGameState {
 
 	case gameState.Menu:
+		
+		lowerSound();
+	
 		if mouse_check_button_pressed(mb_any) {
 			currentGameState = gameState.Initialize;
 		}
@@ -12,6 +15,8 @@ switch currentGameState {
 	break;
 	
 	case gameState.Initialize:
+	
+		raiseSound();
 	
 		beginAlpha *= .90;
 	
@@ -45,7 +50,17 @@ switch currentGameState {
 		scoreWatcher++;
 		enemyAddTimer++;
 		trapEnemyAddTimer++;
+		coinGiveTimer++;
 		myScoreTimer = 5;
+		}
+		
+		if myScore >= 300 {
+			if coinGiveTimer >= 100 {
+				with (oPlayer) {
+					dropCoin();	
+				}
+				coinGiveTimer = 0;
+			}
 		}
 		
 		if global.eventActive {
@@ -78,7 +93,7 @@ switch currentGameState {
 					ds_list_delete(global.totalEnemyList,randChoiceInt);
 				}
 				
-				enemyAddTimerMax = irandom_range(150,200);
+				enemyAddTimerMax = irandom_range(120,180);
 				enemyAddTimer = 0;
 			}
 			
@@ -103,7 +118,7 @@ switch currentGameState {
 					ds_list_delete(global.trapEnemyList,randChoiceInt);
 				}
 			
-				trapEnemyAddTimerMax = irandom_range(300,360);
+				trapEnemyAddTimerMax = irandom_range(120,180);
 				trapEnemyAddTimer = 0;
 			}
 			
@@ -111,14 +126,20 @@ switch currentGameState {
 		
 		#region States manager
 			
-			if myScore < 1000 {
+			if myScore < 500 {
 				global.eventRangeMax = 3;
-			} else if myScore >= 1000 and myScore < 2000{
+			} else if myScore >= 500 and myScore < 1000{
 					global.eventRangeMax = 2;
 					global.enemyCombAmt = 3;
-			} else if myScore >= 2000 and myScore < 3000 {
+			} else if myScore >= 1000 and myScore < 2000 {
 				global.eventRangeMax = 1;
-			} else if myScore >= 3000 {
+			} else if myScore >= 2000 {
+				
+				if global.globalSpeed < 3 {
+					global.globalSpeed += 0.001	
+				} else {
+					global.globalSpeed = 3;	
+				}
 				
 			}
 			
@@ -135,6 +156,7 @@ switch currentGameState {
 		}
 		
 		if global.spawnTraps {
+			
 			if spawnSpikeTimer > 0 {
 			spawnSpikeTimer--;	
 			} else {
@@ -143,6 +165,16 @@ switch currentGameState {
 		
 			spawnSpikeTimer = irandom_range(60,180);
 			}
+			
+			if spawnLaserTimer > 0 {
+			spawnLaserTimer--;	
+			} else {
+		
+				var myLaser = instance_create_layer(600,Floor_obj.bbox_top,"Objects_top", Laser_obj);
+		
+			spawnLaserTimer = irandom_range(180,360);
+			}
+			
 		}
 		
 		if global.spawnEnemies and global.spawnFlyChase{
@@ -172,11 +204,14 @@ switch currentGameState {
 				spawnDropTimer = irandom_range(480,640);
 			}
 		}
+
 		#endregion
 	
 	break;
 	
 	case gameState.Lose:
+	
+		lowerSoundExt(0.2);
 	
 		if myScore > global.highScore {
 			global.highScore = myScore;	

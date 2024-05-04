@@ -5,5 +5,6 @@ follow = noone;
 
 onFloor = false;
 
-
+myAudio = noone;
+spawnSound = true;
 currentState = enemyState.walking;

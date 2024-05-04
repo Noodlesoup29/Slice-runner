@@ -8,6 +8,13 @@ if bbox_right < -20 or (!instance_exists(follow) and follow != noone){
 	exit;
 }
 
+if x < room_width {
+	if spawnSound {
+		audio_play_sound(Enemy_appear,1,false);
+		spawnSound = false;
+	}
+}
+
 switch currentState {
 	
 	case enemyState.walking:

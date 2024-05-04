@@ -27,10 +27,32 @@ function transitionStart(_room, _typeOut, _typeIn){
 }
 
 function changeRoom(){
+	oManager.pauseAllSounds = true;
+	saveGame();
 	room_goto(global.roomTarget);
 }
 
 function TransitionFinished() {
 	layer_sequence_destroy(self.elementID);
 	global.midTransition = false;
+}
+
+function lowerSound() {
+	
+	audio_group_set_gain(MusicSoundGroup,0,800);
+	
+}
+
+function lowerSoundExt(desiredValue_) {
+	
+	audio_group_set_gain(MusicSoundGroup,desiredValue_,800);
+	audio_group_set_gain(SoundEffects,desiredValue_,800);
+	
+}
+
+function raiseSound() {
+	
+	audio_group_set_gain(MusicSoundGroup,1,800);
+	audio_group_set_gain(SoundEffects,1,800);
+	
 }

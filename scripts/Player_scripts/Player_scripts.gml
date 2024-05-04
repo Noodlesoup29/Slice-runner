@@ -27,6 +27,7 @@ if x < room_width / 2 {
 var _movingPlat = instance_place(x,y + max(1,vSpeed), Platform_obj);
 if (_movingPlat and bbox_bottom - 1 <= _movingPlat.bbox_top) {
 if keyboard_check_pressed(ord("S")) {
+	audio_play_sound(Player_fall_platform_snd,1,false);
 	y += 2;
 }
 if !keyboard_check_pressed(ord("S")) {
@@ -95,9 +96,4 @@ function dropCoin() {
 		instance_create_depth(x,y,depth - 1, Coin_obj);
 	}
 
-}
-
-function textCenter() {
-	draw_set_halign(fa_center);
-	draw_set_valign(fa_center);	
 }

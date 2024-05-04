@@ -31,7 +31,7 @@
   "origin": 9,
   "parent": {
     "name": "Flying enemy",
-    "path": "folders/Sprites/Enemies/Flying enemy.yy",
+    "path": "folders/Sprites/Threats/Enemies/Flying enemy.yy",
   },
   "preMultiplyAlpha": false,
   "sequence": {

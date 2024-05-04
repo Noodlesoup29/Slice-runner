@@ -36,7 +36,7 @@
   "origin": 9,
   "parent": {
     "name": "Range enemy",
-    "path": "folders/Sprites/Enemies/Range enemy.yy",
+    "path": "folders/Sprites/Threats/Enemies/Range enemy.yy",
   },
   "preMultiplyAlpha": false,
   "sequence": {

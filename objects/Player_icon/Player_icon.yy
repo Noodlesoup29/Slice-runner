@@ -29,8 +29,8 @@
   "properties": [],
   "solid": false,
   "spriteId": {
-    "name": "Appear_spr",
-    "path": "sprites/Appear_spr/Appear_spr.yy",
+    "name": "Tv_appear_spr",
+    "path": "sprites/Tv_appear_spr/Tv_appear_spr.yy",
   },
   "spriteMaskId": null,
   "visible": true,

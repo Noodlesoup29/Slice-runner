@@ -2,7 +2,9 @@
   "resourceType": "GMObject",
   "resourceVersion": "1.0",
   "name": "Effects_wardrobe_tab",
-  "eventList": [],
+  "eventList": [
+    {"resourceType":"GMEvent","resourceVersion":"1.0","name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,},
+  ],
   "managed": true,
   "overriddenProperties": [
     {"resourceType":"GMOverriddenProperty","resourceVersion":"1.0","name":"","objectId":{"name":"Shop_btn_parent","path":"objects/Shop_btn_parent/Shop_btn_parent.yy",},"propertyId":{"name":"myText","path":"objects/Shop_btn_parent/Shop_btn_parent.yy",},"value":"\"Effects\"",},

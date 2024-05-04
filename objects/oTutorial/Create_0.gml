@@ -1,6 +1,8 @@
 /// @description Insert description here
 // You can write your code in this editor
 
+global.tutorial = false;
+
 beginAlpha = 1;
 global.UIAlpha = 0;
 dashUIAmt = 0;
@@ -21,6 +23,9 @@ textPart = text;
 timer = 180;
 
 textWidth = 400;
+theX = Skip_tutorial.x;
+theY = Skip_tutorial.y;
+escTimer = 0;
 
 nextPart = function() {
 	timer = 180;

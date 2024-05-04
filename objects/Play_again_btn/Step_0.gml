@@ -3,6 +3,7 @@
 
 if global.midTransition == false {
 	if place_meeting(x,y,oCursor) {
+		audio_play_sound(Button_click_snd,1,false);
 		transitionStart(myRoom,Fade_in,Fade_out);	
 	}
 }

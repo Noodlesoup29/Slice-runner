@@ -37,7 +37,7 @@
   "origin": 9,
   "parent": {
     "name": "Meele range enemy",
-    "path": "folders/Sprites/Enemies/Meele range enemy.yy",
+    "path": "folders/Sprites/Threats/Enemies/Meele range enemy.yy",
   },
   "preMultiplyAlpha": false,
   "sequence": {

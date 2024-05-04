@@ -21,6 +21,10 @@ if global.eventActive {
 								var myDirt = instance_create_layer(random_range(0,room_width),Floor_obj.bbox_top, "Objects_below", Dirt_particle_eft);
 							}
 							
+							if !audio_is_playing(Spike_event_snd) {
+								audio_play_sound(Spike_event_snd,1,false);	
+							}
+							
 							oCamera.beginShake(true,5);
 							
 							dirtShakeTimer = 5;
@@ -100,6 +104,10 @@ if global.eventActive {
 				
 				case "fly-enemy-swarm":
 				
+					if !audio_is_playing(Fly_event_snd) {
+						audio_play_sound(Fly_event_snd,1,false);	
+					}
+				
 					flyTimer--;
 					
 					if flyTimer > 0 {
@@ -112,6 +120,7 @@ if global.eventActive {
 						}
 						
 					} else {
+						audio_stop_sound(Fly_event_snd);
 						currentState = eventState.over;			
 					}
 				

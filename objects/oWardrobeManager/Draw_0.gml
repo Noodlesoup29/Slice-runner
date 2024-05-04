@@ -5,7 +5,19 @@ draw_self();
 
 textCenter();
 
-draw_text(x,bbox_top + 40, "Characters");
+switch (currentTab) {
+	case "character":
+		draw_text(x,bbox_top + 30, "Characters");
+	break;
+	case "dashes":
+		draw_text(x,bbox_top + 30, "Dashes");
+	break;
+	case "effects":
+		draw_text(x,bbox_top + 30, "Effects");
+	break;
+}
+
+draw_text(x, bbox_top + 60, string(page) + "/" + string(pageCount));
 
 draw_text_ext_transformed(175,24, "Wardrobe", 0,999, 2, 2, 0);
 
