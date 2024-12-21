@@ -4,16 +4,10 @@
 function Collisions(){
 	
 if (place_meeting(x + hSpeed, y, Solid_obj)) {
-	while(!place_meeting(x + sign(hSpeed), y, Solid_obj)){
-		x += sign(hSpeed);
-	}
 	hSpeed = 0;
 }
 
 if (place_meeting(x, y + vSpeed, Solid_obj)) {
-	while(place_meeting(x, y + sign(vSpeed), Solid_obj) == false){
-		y += sign(vSpeed);
-	}
 	vSpeed = 0;
 } 
 
@@ -32,12 +26,11 @@ if keyboard_check_pressed(ord("S")) {
 }
 if !keyboard_check_pressed(ord("S")) {
 	if vSpeed > 0 {
-			while(!place_meeting(x, y + sign(vSpeed), Platform_obj)){
-				y += sign(vSpeed);
-				aerial = true;
-			}
-			vSpeed = 0;
-			aerial = false;
+		while(!place_meeting(x, y + sign(vSpeed), Platform_obj)){
+			y += sign(vSpeed);
+		}
+		vSpeed = 0;
+		aerial = false;
 	}
 	
 	var speed_ = global.globalSpeed / 2;

@@ -1,5 +1,5 @@
 {
-  "$GMScript":"",
+  "$GMScript":"v1",
   "%Name":"Etc_scripts",
   "isCompatibility":false,
   "isDnD":false,

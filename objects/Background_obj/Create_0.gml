@@ -7,3 +7,4 @@ ogY = y;
 
 cloudSpawnTimer = 0;
 
+ogDepth = depth;
